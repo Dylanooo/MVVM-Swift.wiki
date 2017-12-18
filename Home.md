@@ -1,62 +1,64 @@
-MVVM-Swift
+![Mac OS X](https://img.shields.io/badge/os-Mac%20OS%20X-green.svg?style=flat)
+![MVVM](https://img.shields.io/badge/Design%20Pattern-MVVM-4BC51D.svg?style=flat)
+![Swift 4 compatible](https://img.shields.io/badge/swift4-compatible-4BC51D.svg?style=flat)
+![MIT](https://img.shields.io/badge/license-Apache2-blue.svg?style=flat)
 
-基于Swift 4.0的MVVM框架
-仿照Moya对Alamofire进行更轻量级的封装,网络请求返回实体或者实体数组
-基于当下流行的Realm数据库，封装了一套方便开发者，对数据库CRUD操作的数据库工具类
-另外通过灵活使用Swift的语言特性，封装了其他更方便的工具类，使开发者的工作更轻松
-Tips: 因为项目涉及的功能较多，部分功能测试不够充分，如果有不合理的地方，请多多指教，后续我也将不断完善这个框架，努力打造一套合理、简洁、实用的项目
+# MVVM-Swift
+* 基于`Swift 4.0`的`MVVM`框架
+* 仿照`Moya`对`Alamofire`进行更轻量级的封装,网络请求返回实体或者实体数组
+* 基于当下流行的`Realm`数据库，封装了一套方便开发者，对数据库`CRUD`操作的数据库工具类
+* 另外通过灵活使用`Swift`的语言特性，封装了其他更方便的工具类，使开发者的工作更轻松
 
-项目结构
+#### Tips: 因为项目涉及的功能较多，部分功能测试不够充分，如果有不合理的地方，请多多指教，后续我也将不断完善这个框架，努力打造一套合理、简洁、实用的项目
 
-Controllers
-ViewModels
-Views
-Utils
-Extension
+## 项目结构
+* Controllers
+* ViewModels
+* Views
+* Utils
+	* Extension
+		* UIColorExtension
+		* NSObjectExtension
+		* NotificationCenterExtension
+		* UIApplicationExtension
+		* NSUserDefaultsExtension
+		* UIViewControllerExtension
+		* UIStoryboardExtension
+		* UIViewExtension
+		* StringExtension
+		* UIImageExtension
+		* FoundationExtension 
+	* Configure
+	* ThirdPart
+	* Custom
+		* Managers
+		> * NetworkManager（仿照Moya的轻量级实现）
+		> * CacheManager (待实现)
+		> * AppManager
+		> * ThemeManager
+		> * DateManager
+		> * FileManager
+		> * LocationManager
+		> * DBManager(基于RealmSwift)
+		
+		* UITools
+		> * CustomProgressHUD
+		> * WebView(UIWebView&WKWebView)
+* Resources
+	* Interface
+	* Assets.xcassets
+	* Images
+	* Documents
 
-UIColorExtension
-NSObjectExtension
-NotificationCenterExtension
-UIApplicationExtension
-NSUserDefaultsExtension
-UIViewControllerExtension
-UIStoryboardExtension
-UIViewExtension
-StringExtension
-UIImageExtension
-FoundationExtension
-Configure
+## 架构工作流程
+![流程图](http://7xoyls.com1.z0.glb.clouddn.com/mvvmflow.png)
 
-ThirdPart
+### Utils中部分工具介绍
 
-Custom
+#### 一、 NetworkManager
+*  `Model` 中实现方式，遵循`RealmSwift`的写法
 
-Managers
-NetworkManager（仿照Moya的轻量级实现）
-CacheManager (待实现)
-AppManager
-ThemeManager
-DateManager
-FileManager
-LocationManager
-DBManager(基于RealmSwift)
-UITools
-CustomProgressHUD
-WebView(UIWebView&WKWebView)
-Resources
-Interface
-Assets.xcassets
-Images
-Documents
-架构工作流程
-
-流程图
-
-Utils中部分工具介绍
-
-一、 NetworkManager
-
-Model 中实现方式，遵循RealmSwift的写法
+```
 import UIKit
 import RealmSwift
 
@@ -78,7 +80,11 @@ class Province: DBModel {
 	
 }
 
-API 中实现如下：
+```
+
+* `API` 中实现如下：
+
+```
 enum UserApi {
 	case login
 	case Image(count:Int,page:Int)
@@ -152,7 +158,11 @@ extension UserApi: Request {
 	}
 }
 
-ViewModel 中实现：
+```
+
+* `ViewModel` 中实现：
+
+```
 import UIKit
 
 class UserViewModel: BaseViewModel<UserApi> {
@@ -176,10 +186,12 @@ class UserViewModel: BaseViewModel<UserApi> {
 		})
 	}
 }
-二、 NotifcationCenterExtension
+```
 
-通过对NotificationCenter封装后，开发者在定义通知名称的时候，只需要在枚举NotificationName 中添加对应的case就可以了，方便简单
+### 二、 NotifcationCenterExtension
+通过对`NotificationCenter`封装后，开发者在定义通知名称的时候，只需要在枚举`NotificationName` 中添加对应的`case`就可以了，方便简单
 
+```
 enum NotificationName: String {
 
 	// 用户登录成功
@@ -190,10 +202,16 @@ enum NotificationName: String {
 
 }
 
+```
+
 调用时代码可以更加简洁了， 而且可以和调用系统通知格式保持一致：
 
+```
 		// 调用自定义的通知名称
 		NotificationCenter.post(name: .loginSuccess, object: nil, userInfo: nil)
 
 		// 调用系统的通知名称
 		NotificationCenter.post(name: .UIKeyboardDidHide, object: nil, userInfo: nil)
+
+```
+
